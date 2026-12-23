@@ -804,10 +804,20 @@
     configureLoginUI();
     bindEvents();
     if (useSupabase()) {
-      const role = await window.SSB.getMyRole();
-      if (role === "admin") showDashboard();
+      try {
+        const role = await window.SSB.getMyRole();
+        if (role === "admin") {
+          showDashboard();
+        } else {
+          document.getElementById("loginScreen").classList.remove("hidden");
+        }
+      } catch (err) {
+        document.getElementById("loginScreen").classList.remove("hidden");
+      }
     } else if (sessionStorage.getItem(STORAGE_AUTH_KEY) === "1") {
       showDashboard();
+    } else {
+      document.getElementById("loginScreen").classList.remove("hidden");
     }
   }
 
