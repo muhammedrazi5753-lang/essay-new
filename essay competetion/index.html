@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>പ്രബന്ധ രചന മത്സരം — ഉലമ ആക്ടിവിസം | SSF Da'wa Sector</title>
+  <link rel="icon" type="image/png" href="assets/union-logo.png">
+  <meta name="description" content="SSF Da'wa Sector, Markaz Malik Deenar Parappalli സംഘടിപ്പിക്കുന്ന പ്രബന്ധ രചന മത്സരം. വിഷയം: ഉലമ ആക്ടിവിസം.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Serif+Malayalam:wght@500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Home">
+        <span class="brand-mark brand-mark-logo">
+          <img src="assets/union-logo.png" alt="Annaba Students' Union, Parappalli Markaz logo">
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" id="navOrganizer">SSF Da'wa Sector</span>
+          <span class="brand-sub" id="navSubtitle">മർകസ് മാലിക് ദീനാർ, പറപ്പള്ളി</span>
+        </span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="#topic" data-i18n="navTopic">വിഷയം</a></li>
+          <li><a href="#rules" data-i18n="navRules">നിയമാവലി</a></li>
+          <li><a href="#schedule" data-i18n="navSchedule">സമയക്രമം</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="ml">മലയാളം</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a href="#submit" class="btn btn-primary btn-sm header-cta" data-i18n="navRegister">സമർപ്പിക്കൂ</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <ul>
+      <li><a href="#topic" data-i18n="navTopic">വിഷയം</a></li>
+      <li><a href="#rules" data-i18n="navRules">നിയമാവലി</a></li>
+      <li><a href="#schedule" data-i18n="navSchedule">സമയക്രമം</a></li>
+    </ul>
+    <a href="#submit" class="btn btn-primary btn-block" data-i18n="navRegister">സമർപ്പിക്കൂ</a>
+  </div>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content reveal visible">
+            <div class="hero-badge">
+              <span class="hero-badge-dot" aria-hidden="true"></span>
+              <span id="heroEdition">SSF Da'wa Sector • Markaz Malik Deenar Parappalli</span>
+            </div>
+
+            <h1 class="hero-title" id="heroTitle">
+              പ്രബന്ധ രചന മത്സരം
+            </h1>
+
+            <p class="hero-desc" id="heroDesc">
+              അറിവും ചിന്തയും തൂലികയിലൂടെ അടയാളപ്പെടുത്താം. നിങ്ങളുടെ മൗലിക രചന ഓൺലൈനായി സമർപ്പിക്കൂ.
+            </p>
+
+            <div class="hero-cta">
+              <a href="#submit" class="btn btn-primary">
+                <span data-i18n="ctaSubmit">രജിസ്റ്റർ ചെയ്ത് സമർപ്പിക്കൂ</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a href="#rules" class="btn btn-outline" data-i18n="ctaRules">നിയമാവലി കാണുക</a>
+            </div>
+
+            <div class="countdown-card" aria-live="polite">
+              <div class="countdown-label">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span data-i18n="countdownTitle">സമർപ്പണം അവസാനിക്കാൻ</span>
+              </div>
+              <div class="countdown-grid" id="countdownGrid">
+                <div class="cd-unit"><span class="cd-num" id="cdDays">--</span><span class="cd-lbl" data-i18n="cdDays">ദിവസം</span></div>
+                <span class="cd-sep">:</span>
+                <div class="cd-unit"><span class="cd-num" id="cdHours">--</span><span class="cd-lbl" data-i18n="cdHours">മണിക്കൂർ</span></div>
+                <span class="cd-sep">:</span>
+                <div class="cd-unit"><span class="cd-num" id="cdMins">--</span><span class="cd-lbl" data-i18n="cdMins">മിനിറ്റ്</span></div>
+                <span class="cd-sep">:</span>
+                <div class="cd-unit"><span class="cd-num" id="cdSecs">--</span><span class="cd-lbl" data-i18n="cdSecs">സെക്കൻഡ്</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual reveal visible">
+            <div class="hero-frame">
+              <div class="hero-img-wrap">
+                <img src="assets/hero-literary.jpg" alt="ഫൗണ്ടൻ പേനയും തുറന്ന നോട്ടുബുക്കും മുല്ലപ്പൂവും" loading="eager">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Single Topic Showcase -->
+    <section class="section section-soft" id="topic">
+      <div class="container">
+        <div class="featured-topic-card reveal" id="featuredTopicCard"></div>
+      </div>
+    </section>
+
+    <!-- Rules & Judging Criteria (ONLY place rules are listed) -->
+    <section class="section" id="rules">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow" data-i18n="rulesEyebrow">നിയമാവലി</div>
+          <h2 data-i18n="rulesTitle">മത്സര നിയമങ്ങളും മൂല്യനിർണ്ണയ മാനദണ്ഡങ്ങളും</h2>
+        </div>
+
+        <div class="rules-grid">
+          <div class="panel-card reveal">
+            <h3>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 11l3 3L22 4"></path>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+              </svg>
+              <span data-i18n="rulesBoxTitle">പ്രധാന നിയമങ്ങൾ</span>
+            </h3>
+            <ul class="rules-list" id="rulesList"></ul>
+          </div>
+
+          <div class="panel-card reveal" id="criteriaCard">
+            <h3>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+              <span data-i18n="criteriaBoxTitle">മൂല്യനിർണ്ണയ മാനദണ്ഡങ്ങൾ</span>
+            </h3>
+            <div class="criteria-list" id="criteriaList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Schedule & Award Ceremony -->
+    <section class="section section-dark" id="schedule">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow" data-i18n="scheduleEyebrow">സമയക്രമം</div>
+          <h2 data-i18n="scheduleTitle">പ്രധാന തീയതികൾ</h2>
+        </div>
+
+        <div class="schedule-row reveal" id="scheduleRow"></div>
+
+        <div class="ecert-banner reveal" data-i18n="awardsBanner">
+          ✦ മത്സരഫലത്തിന്റെ തീയതിയും, മികച്ച രചനകൾക്ക് ആകർഷകമായ സമ്മാനങ്ങളും പിന്നീട് അറിയിക്കുന്നതാണ്.
+        </div>
+      </div>
+    </section>
+
+    <!-- Registration & Submission Form -->
+    <section class="section section-soft" id="submit">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow" data-i18n="formEyebrow">ഓൺലൈൻ സമർപ്പണം</div>
+          <h2 data-i18n="formTitle">പ്രബന്ധം സമർപ്പിക്കൂ</h2>
+        </div>
+
+        <div class="form-wrapper reveal">
+          <form id="essayForm" novalidate>
+            <h3 class="form-section-title">
+              <span>1.</span>
+              <span data-i18n="formStep1">മത്സരാർത്ഥിയുടെ വിവരങ്ങൾ</span>
+            </h3>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="fullName"><span data-i18n="lblName">പൂർണ്ണമായ പേര്</span> <span class="req">*</span></label>
+                <input type="text" id="fullName" name="fullName" required placeholder="ഉദാ: മുഹമ്മദ് റാസി">
+                <span class="field-error" data-err="fullName"></span>
+              </div>
+
+              <div class="field">
+                <label for="ageOrClass"><span data-i18n="lblAge">ക്ലാസ് / വർഷം</span> <span class="req">*</span></label>
+                <input type="text" id="ageOrClass" name="ageOrClass" required placeholder="ഉദാ: ദഅ്‌വ 2-ാം വർഷം">
+                <span class="field-error" data-err="ageOrClass"></span>
+              </div>
+
+              <div class="field">
+                <label for="phone"><span data-i18n="lblPhone">ഫോൺ / വാട്സ്ആപ്പ് നമ്പർ</span> <span class="req">*</span></label>
+                <input type="tel" id="phone" name="phone" required placeholder="+91 98765 43210">
+                <span class="field-error" data-err="phone"></span>
+              </div>
+
+              <div class="field">
+                <label for="email"><span data-i18n="lblEmail">ഇമെയിൽ വിലാസം</span> <span class="req">*</span></label>
+                <input type="email" id="email" name="email" required placeholder="name@example.com">
+                <span class="field-error" data-err="email"></span>
+              </div>
+
+              <div class="field">
+                <label for="institution"><span data-i18n="lblInstitution">സ്ഥാപനം / ദർസ് / കോളേജ്</span> <span class="req">*</span></label>
+                <input type="text" id="institution" name="institution" required placeholder="ഉദാ: മർകസ് മാലിക് ദീനാർ, പറപ്പള്ളി">
+                <span class="field-error" data-err="institution"></span>
+              </div>
+
+              <div class="field">
+                <label for="district"><span data-i18n="lblDistrict">ജില്ല / സ്ഥലം</span> <span class="req">*</span></label>
+                <input type="text" id="district" name="district" required placeholder="ഉദാ: കാസർഗോഡ്">
+                <span class="field-error" data-err="district"></span>
+              </div>
+            </div>
+
+            <h3 class="form-section-title">
+              <span>2.</span>
+              <span data-i18n="formStep2">പ്രബന്ധം</span>
+            </h3>
+
+            <div class="form-grid" style="margin-bottom:1.1rem">
+              <div class="field full">
+                <label for="essayTitle"><span data-i18n="lblEssayTitle">പ്രബന്ധത്തിന്റെ തലക്കെട്ട്</span> <span class="req">*</span></label>
+                <input type="text" id="essayTitle" name="essayTitle" required placeholder="നിങ്ങളുടെ രചനയ്ക്ക് നൽകുന്ന തലക്കെട്ട്">
+                <span class="field-error" data-err="essayTitle"></span>
+              </div>
+            </div>
+
+            <div class="mode-switch" role="tablist" aria-label="Submission method">
+              <button type="button" class="mode-btn active" data-mode="write" role="tab" aria-selected="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 20h9"></path>
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                </svg>
+                <span data-i18n="modeWrite">നേരിട്ട് ഇവിടെ എഴുതാം</span>
+              </button>
+              <button type="button" class="mode-btn" data-mode="upload" role="tab" aria-selected="false">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <span data-i18n="modeUpload">ഫയൽ അപ്‌ലോഡ് ചെയ്യാം</span>
+              </button>
+            </div>
+
+            <div id="writePanel">
+              <div class="field">
+                <textarea id="essayText" name="essayText" rows="11" placeholder="മലയാളത്തിൽ ഇവിടെ എഴുതുകയോ പേസ്റ്റ് ചെയ്യുകയോ ചെയ്യാം..."></textarea>
+                <div class="editor-meta">
+                  <span class="word-badge" id="wordCountBadge">0 / 1000 വാക്കുകൾ</span>
+                  <span class="draft-status" id="draftStatus"></span>
+                </div>
+                <span class="field-error" data-err="essayText"></span>
+              </div>
+            </div>
+
+            <div id="uploadPanel" class="hidden">
+              <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload essay file">
+                <input type="file" id="essayFile" accept=".pdf,.doc,.docx,.txt" hidden>
+                <div class="dropzone-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="12" y1="18" x2="12" y2="12"></line>
+                    <line x1="9" y1="15" x2="15" y2="15"></line>
+                  </svg>
+                </div>
+                <div class="dropzone-title" data-i18n="dropTitle">ഫയൽ തിരഞ്ഞെടുക്കാൻ ക്ലിക്ക് ചെയ്യുക അല്ലെങ്കിൽ ഇവിടെ ഡ്രാഗ് ചെയ്ത് ഇടുക</div>
+                <div class="dropzone-sub" data-i18n="dropSub">PDF, DOC, DOCX, TXT (പരമാവധി 500 KB)</div>
+                <div id="filePreview"></div>
+              </div>
+              <span class="field-error" data-err="essayFile"></span>
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="declaration" name="declaration" required>
+              <span data-i18n="declarationText">മുകളിൽ നൽകിയ നിയമാവലി ഞാൻ വായിച്ച് അംഗീകരിക്കുന്നു; ഇത് എന്റെ സ്വന്തം മൗലിക രചനയാണ്.</span>
+            </label>
+            <span class="field-error" data-err="declaration" style="display:block;margin-top:-1.2rem;margin-bottom:1.1rem"></span>
+
+            <button type="submit" class="btn btn-accent btn-block" id="submitBtn">
+              <span data-i18n="btnSubmitFinal">പ്രബന്ധം സമർപ്പിക്കുക</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand-row">
+          <span class="footer-logo-wrap">
+            <img src="assets/union-logo.png" alt="Annaba Students' Union, Parappalli Markaz">
+          </span>
+          <div>
+            <div class="footer-brand" id="footerBrand">SSF Da'wa Sector</div>
+            <div class="footer-sub" id="footerTagline">Annaba Students' Union • Markaz Malik Deenar, Parappalli</div>
+          </div>
+        </div>
+        <div class="footer-links" id="footerContactLinks">
+          <a href="#topic" data-i18n="navTopic">വിഷയം</a>
+          <a href="#rules" data-i18n="navRules">നിയമാവലി</a>
+          <a href="#submit" data-i18n="navRegister">സമർപ്പിക്കൂ</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span id="footerCopy">© 2027 SSF Da'wa Sector • Markaz Malik Deenar Parappalli</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Submission Confirmation Receipt Modal -->
+  <div class="modal-backdrop" id="receiptModal" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" data-close-modal="receiptModal" aria-label="Close">×</button>
+      <div class="receipt-brand-head">
+        <img src="assets/union-logo.png" alt="Annaba Students' Union, Parappalli Markaz">
+        <div>
+          <div class="receipt-org-name">SSF Da'wa Sector</div>
+          <div class="receipt-org-sub">Annaba Students' Union • Markaz Malik Deenar, Parappalli</div>
+        </div>
+      </div>
+      <div class="receipt-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h2 id="receiptTitle" style="text-align:center;margin-bottom:0.35rem" data-i18n="receiptHeading">അപേക്ഷ വിജയകരമായി ലഭിച്ചു!</h2>
+      <p style="text-align:center;color:var(--ink-muted);font-size:0.94rem;margin-bottom:0.5rem" data-i18n="receiptSub">ഭാവിയിലെ അന്വേഷണങ്ങൾക്കായി ഈ റഫറൻസ് ഐഡി സൂക്ഷിച്ചുവെക്കുക.</p>
+
+      <div class="receipt-id-box">
+        <div style="font-size:0.78rem;color:var(--ink-subtle);margin-bottom:0.15rem" data-i18n="receiptIdLabel">റഫറൻസ് ഐഡി (Reference ID)</div>
+        <div class="receipt-id" id="receiptRefId">SSF-2027-0000</div>
+      </div>
+
+      <table class="receipt-table" id="receiptTable"></table>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="copyRefBtn" data-i18n="btnCopyId">ഐഡി കോപ്പി ചെയ്യൂ</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="window.print()" data-i18n="btnPrintReceipt">രസീത് പ്രിന്റ് ചെയ്യൂ</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="receiptModal" data-i18n="btnClose">അടയ്ക്കുക</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="config.js"></script>
+  <script src="supabase-client.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
