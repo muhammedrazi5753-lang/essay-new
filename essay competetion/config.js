@@ -53,7 +53,7 @@ const COMPETITION_CONFIG = {
       en: "Open exclusively to Da'wa / Shariah / Dars students upholding Samastha's ideology."
     },
     {
-      ml: "രചന പൂർണ്ണമായും മൗലികമായിരിക്കണം; കോപ്പിയടി അനുവദനീയമല്ല.",
+      ml: "രചന പൂർണ്ണമായും മൗലികമായിരിക്കണം.",
       en: "The essay must be strictly original; plagiarism is not allowed."
     },
     {
