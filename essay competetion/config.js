@@ -14,7 +14,7 @@ const COMPETITION_CONFIG = {
     ml: "പ്രബന്ധ രചന മത്സരം",
     en: "Essay Writing Competition"
   },
-  deadlineISO: "2027-01-05T18:00:00+05:30",
+  deadlineISO: "2027-01-21T18:00:00+05:30",
 
   topic: {
     ml: "ഉലമ ആക്ടിവിസം",
