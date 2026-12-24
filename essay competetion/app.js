@@ -108,7 +108,7 @@
       criteriaBoxTitle: "Evaluation Criteria",
       scheduleEyebrow: "Schedule",
       scheduleTitle: "Key Dates",
-      awardsBanner: "✦ The competition results will be announced on 25/01/2027.",
+      awardsBanner: "✦ be notified.",
       formEyebrow: "Online Submission",
       formTitle: "Submit Your Essay",
       formStep1: "Participant Details",
