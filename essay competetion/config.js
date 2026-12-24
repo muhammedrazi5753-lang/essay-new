@@ -103,14 +103,14 @@ const COMPETITION_CONFIG = {
       titleEn: "Registrations & Submissions"
     },
     {
-      dateMl: "21/01/2027 • 6:00 PM",
+      dateMl: "21 jan 2027 • 6:00 PM",
       dateEn: "21 Jan 2027 • 6:00 PM",
       titleMl: "അവസാന തീയതി",
       titleEn: "Submission Deadline"
     },
     {
-      dateMl: "പിന്നീട് അറിയിക്കും",
-      dateEn: "To Be Announced",
+      dateMl: "25 jan 2027",
+      dateEn: "25 jan 2027",
       titleMl: "ഫലപ്രഖ്യാപനം",
       titleEn: "Results Announcement"
     }
