@@ -83,7 +83,7 @@
       });
       if (error) {
         if (error.code === "28000" || String(error.message).includes("UNAUTHORIZED")) {
-          forceLogout("സെഷൻ കാലാവധി കഴിഞ്ഞു അല്ലെങ്കിൽ പാസ്‌വേഡ് മാറ്റിയിട്ടുണ്ട്. വീണ്ടും ലോഗിൻ ചെയ്യുക.");
+          forceLogout("Your session expired or the password was changed. Please log in again.");
           return false;
         }
         throw error;
@@ -157,7 +157,7 @@
     const visible = getVisibleQueue();
 
     if (!visible.length) {
-      listEl.innerHTML = `<div style="text-align:center;color:var(--ink-subtle);font-size:0.84rem;padding:1.5rem 0.5rem">ഇവിടെ പ്രബന്ധങ്ങളില്ല.</div>`;
+      listEl.innerHTML = `<div style="text-align:center;color:var(--ink-subtle);font-size:0.84rem;padding:1.5rem 0.5rem">No essays here.</div>`;
       return;
     }
 
@@ -166,7 +166,7 @@
         const myEval = getJudgeEval(entry);
         const badge = myEval
           ? `<span class="qi-score">✓ ${myEval.total}/100</span>`
-          : `<span class="qi-pending">ബാക്കി</span>`;
+          : `<span class="qi-pending">Pending</span>`;
         return `
           <button type="button" class="queue-item ${entry.refId === activeRefId ? "active" : ""}" data-ref="${escapeHtml(entry.refId)}">
             <div class="qi-top">
@@ -187,7 +187,7 @@
         return `
           <div class="crit-box">
             <div class="crit-top">
-              <label for="num_${idx}">${escapeHtml(c.labelMl)}</label>
+              <label for="num_${idx}">${escapeHtml(c.labelEn)}</label>
               <span class="crit-num-wrap">
                 <input type="number" id="num_${idx}" data-idx="${idx}" min="0" max="${c.percent}" value="${val}">
                 <span>/ ${c.percent}</span>
@@ -228,16 +228,16 @@
 
     document.getElementById("essayRefId").textContent = entry.refId;
     document.getElementById("essayWordTag").textContent =
-      entry.mode === "write" ? `${entry.wordCount || 0} വാക്കുകൾ` : `ഫയൽ: ${entry.fileName || "Attachment"}`;
+      entry.mode === "write" ? `${entry.wordCount || 0} words` : `File: ${entry.fileName || "Attachment"}`;
     document.getElementById("essayTitle").textContent = entry.essayTitle;
 
     const myEval = getJudgeEval(entry);
     const pill = document.getElementById("essayStatusPill");
     if (myEval) {
-      pill.textContent = `വിലയിരുത്തി (${myEval.total}/100)`;
+      pill.textContent = `Evaluated (${myEval.total}/100)`;
       pill.classList.add("done");
     } else {
-      pill.textContent = "വിലയിരുത്തൽ ബാക്കി";
+      pill.textContent = "Evaluation pending";
       pill.classList.remove("done");
     }
 
@@ -247,24 +247,24 @@
     } else {
       let signedUrl = null;
       if (useSupabase() && entry.filePath) {
-        bodyEl.innerHTML = `<div class="file-only-box">ഫയൽ ലിങ്ക് തയ്യാറാക്കുന്നു...</div>`;
+        bodyEl.innerHTML = `<div class="file-only-box">Preparing file link...</div>`;
         signedUrl = await fetchJudgeFileSignedUrl(entry.filePath);
       }
       bodyEl.innerHTML = `
         <div class="file-only-box">
           <div style="font-size:2rem;margin-bottom:0.4rem">📎</div>
-          <strong>${escapeHtml(entry.fileName || "അപ്‌ലോഡ് ചെയ്ത ഫയൽ")}</strong>
+          <strong>${escapeHtml(entry.fileName || "Uploaded file")}</strong>
           <p style="margin-top:0.6rem;color:var(--ink-subtle);font-size:0.88rem">
             ${
               signedUrl
-                ? `<a href="${escapeHtml(signedUrl)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">ഫയൽ തുറക്കുക / വായിക്കുക ↗</a>`
-                : `ഫയൽ ലിങ്ക് ലഭ്യമല്ല. വീണ്ടും ലോഗിൻ ചെയ്ത് ശ്രമിക്കുക.`
+                ? `<a href="${escapeHtml(signedUrl)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Open / read file ↗</a>`
+                : `File link is not available. Log in again and retry.`
             }
           </p>
         </div>`;
     }
 
-    document.getElementById("scoringJudgeNote").textContent = `വിധികർത്താവ്: ${judgeName} (@${judgeUsername})`;
+    document.getElementById("scoringJudgeNote").textContent = `Judge: ${judgeName} (@${judgeUsername})`;
     buildCriteriaControls(myEval?.scores || {});
     document.getElementById("judgeStatus").value = myEval?.status || "reviewed";
     document.getElementById("judgeRemarks").value = myEval?.notes || "";
@@ -323,7 +323,7 @@
         });
         if (error) {
           if (error.code === "28000" || String(error.message).includes("UNAUTHORIZED")) {
-            forceLogout("സെഷൻ കാലാവധി കഴിഞ്ഞു. വീണ്ടും ലോഗിൻ ചെയ്യുക.");
+            forceLogout("Session expired. Please log in again.");
             return;
           }
           throw error;
@@ -343,7 +343,7 @@
       }
 
       renderProgress();
-      showToast(`✓ മാർക്ക് സേവ് ചെയ്തു (${total}/100)`);
+      showToast(`✓ Score saved (${total}/100)`);
 
       const totalEssays = allEntries.length;
       const judgedEssays = allEntries.filter((e) => Boolean(getJudgeEval(e))).length;
@@ -365,16 +365,16 @@
       }
     } catch (err) {
       console.error(err);
-      showToast("മാർക്ക് സേവ് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുക.");
+      showToast("Could not save the score. Try again.");
     }
   }
 
   async function startWorkspace() {
     document.getElementById("loginScreen").classList.add("hidden");
     document.getElementById("judgeApp").classList.remove("hidden");
-    document.getElementById("judgeIdentity").textContent = `${CFG.organizer.ml} • വിധികർത്താവ്: ${judgeName}`;
+    document.getElementById("judgeIdentity").textContent = `${CFG.organizer.en} • Judge: ${judgeName}`;
 
-    // ആദ്യം ഹോം പേജ് കാണിക്കുക, വർക്ക്സ്പേസ് മറച്ചുവെക്കുക
+    // show the home page first and hide the workspace
     document.querySelector(".workspace").classList.add("hidden");
     document.getElementById("judgeHome").classList.remove("hidden");
 
@@ -383,17 +383,17 @@
       if (!ok) return;
     } catch (err) {
       console.error(err);
-      showToast("പ്രബന്ധങ്ങൾ ലോഡ് ചെയ്യാനായില്ല.");
+      showToast("Could not load essays.");
       allEntries = [];
     }
 
     renderProgress();
     renderQueue();
 
-    // ഹോം പേജിലെ എണ്ണം അപ്‌ഡേറ്റ് ചെയ്യുക
+    // update the counts on the home page
     const total = allEntries.length;
     const judged = allEntries.filter((e) => Boolean(getJudgeEval(e))).length;
-    document.getElementById("homeGreeting").textContent = `സ്വാഗതം, ${judgeName}!`;
+    document.getElementById("homeGreeting").textContent = `Welcome, ${judgeName}!`;
     document.getElementById("homeTotalCount").textContent = total;
     document.getElementById("homeDoneCount").textContent = judged;
     document.getElementById("homePendingCount").textContent = Math.max(0, total - judged);
@@ -417,7 +417,7 @@
       const password = document.getElementById("judgePinInput").value;
 
       if (!username || !password) {
-        errEl.textContent = "യൂസർനെയിമും പാസ്‌വേഡും നൽകുക.";
+        errEl.textContent = "Enter username and password.";
         return;
       }
 
@@ -430,11 +430,11 @@
             p_password: password
           });
           if (error) {
-            errEl.textContent = "ലോഗിൻ ചെയ്യുന്നതിൽ പിശക് സംഭവിച്ചു.";
+            errEl.textContent = "Something went wrong while logging in.";
             return;
           }
           if (!data || !data.token) {
-            errEl.textContent = "യൂസർനെയിം അല്ലെങ്കിൽ പാസ്‌വേഡ് തെറ്റാണ്.";
+            errEl.textContent = "Incorrect username or password.";
             return;
           }
           sessionToken = data.token;
@@ -448,7 +448,7 @@
         }
       } else {
         if (password !== String(CFG.judgePin || "judge2027")) {
-          errEl.textContent = "തെറ്റായ പാസ്‌വേഡ്! (Demo PIN: judge2027)";
+          errEl.textContent = "Wrong password! (Demo PIN: judge2027)";
           return;
         }
         sessionToken = "demo";
