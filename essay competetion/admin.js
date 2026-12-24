@@ -12,10 +12,10 @@
   const STORAGE_AUTH_KEY = "essay_comp_ssf_admin_auth";
 
   const STATUS_LABELS = {
-    pending: "പുതിയവ",
-    reviewed: "പരിശോധിച്ചു",
-    shortlisted: "ഷോർട്ട്‌ലിസ്റ്റ്",
-    rejected: "അയോഗ്യം"
+    pending: "New",
+    reviewed: "Reviewed",
+    shortlisted: "Shortlisted",
+    rejected: "Disqualified"
   };
 
   let allEntries = [];
@@ -72,9 +72,9 @@
     if (useSupabase()) {
       emailWrap.classList.remove("hidden");
       document.getElementById("adminEmailInput").required = true;
-      secretLabel.textContent = "പാസ്‌വേഡ് (Password)";
-      pinInput.placeholder = "പാസ്‌വേഡ് നൽകുക";
-      hint.innerHTML = 'Supabase അഡ്മിൻ അക്കൗണ്ട് ഉപയോഗിച്ച് ലോഗിൻ ചെയ്യുക.<br><a href="index.html">← രജിസ്ട്രേഷൻ പേജിലേക്ക് മടങ്ങുക</a>';
+      secretLabel.textContent = "Password";
+      pinInput.placeholder = "Enter password";
+      hint.innerHTML = 'Sign in with your Supabase admin account.<br><a href="index.html">← Back to registration page</a>';
     }
   }
 
@@ -156,12 +156,12 @@
       try {
         allEntries = await fetchSupabaseEntries();
         banner.classList.add("live");
-        bannerText.textContent = "Supabase ലൈവ് ഡാറ്റാബേസ് ബന്ധിപ്പിച്ചിരിക്കുന്നു — ഏറ്റവും പുതിയ എൻട്രികളും മാർക്കുകളുമാണ് കാണിക്കുന്നത്.";
+        bannerText.textContent = "Connected to the live Supabase database. Showing the latest entries and scores.";
         clearBtn.classList.add("hidden");
       } catch (err) {
         console.error(err);
         banner.classList.remove("live");
-        bannerText.textContent = "Supabase-ൽ നിന്ന് ഡാറ്റ ലോഡ് ചെയ്യാനായില്ല. Permissions/Roles പരിശോധിക്കുക.";
+        bannerText.textContent = "Could not load data from Supabase. Check permissions and roles.";
         allEntries = [];
       }
     } else {
@@ -225,8 +225,8 @@
     if (!allEntries.length) {
       container.innerHTML = `
         <div class="empty-state">
-          <h3>ഇതുവരെ പ്രബന്ധങ്ങൾ ഒന്നും ലഭിച്ചിട്ടില്ല</h3>
-          <p>${useSupabase() ? "വിദ്യാർത്ഥികൾ പ്രബന്ധം സമർപ്പിക്കുന്ന മുറയ്ക്ക് ഇവിടെ കാണാനാകും." : 'രജിസ്ട്രേഷൻ പേജിൽ നിന്ന് ഒരു പ്രബന്ധം സമർപ്പിക്കുകയോ "സാമ്പിൾ എൻട്രികൾ" അമർത്തുകയോ ചെയ്യാം.'}</p>
+          <h3>No essays received yet</h3>
+          <p>${useSupabase() ? "Essays will appear here as students submit them." : 'You can submit an essay from the registration page, or press "Sample entries".'}</p>
         </div>`;
       return;
     }
@@ -234,8 +234,8 @@
     if (!list.length) {
       container.innerHTML = `
         <div class="empty-state">
-          <h3>തിരഞ്ഞ ഫലങ്ങളൊന്നും കണ്ടെത്തിയില്ല</h3>
-          <p>ഫിൽട്ടറുകൾ മാറ്റി വീണ്ടും ശ്രമിക്കുക.</p>
+          <h3>No matching results</h3>
+          <p>Change the filters and try again.</p>
         </div>`;
       return;
     }
@@ -245,12 +245,12 @@
         <thead>
           <tr>
             <th>ID</th>
-            <th>മത്സരാർത്ഥി</th>
-            <th>തലക്കെട്ട്</th>
-            <th>രീതി / വാക്കുകൾ</th>
-            <th>നില</th>
-            <th>ശരാശരി മാർക്ക്</th>
-            <th>വിശദാംശം</th>
+            <th>Participant</th>
+            <th>Title</th>
+            <th>Type / Words</th>
+            <th>Status</th>
+            <th>Average score</th>
+            <th>Details</th>
           </tr>
         </thead>
         <tbody>
@@ -259,21 +259,21 @@
               const st = e.status || "pending";
               const jCount = getJudgeCount(e);
               const scoreText = hasAnyScore(e)
-                ? `${getScoreTotal(e)} / 100<span class="sub-text">${jCount} വിധികർത്താവ്</span>`
+                ? `${getScoreTotal(e)} / 100<span class="sub-text">${jCount} judge(s)</span>`
                 : "—";
               const modeText =
                 e.mode === "write"
-                  ? `ടൈപ്പ് • ${e.wordCount || 0} വാക്കുകൾ`
-                  : `📎 ${escapeHtml(e.fileName || "ഫയൽ")}`;
+                  ? `Typed • ${e.wordCount || 0} words`
+                  : `📎 ${escapeHtml(e.fileName || "File")}`;
               return `
                 <tr>
-                  <td><span class="ref-tag">${escapeHtml(e.refId)}</span><span class="sub-text">${new Date(e.submittedAt).toLocaleDateString("ml-IN")}</span></td>
+                  <td><span class="ref-tag">${escapeHtml(e.refId)}</span><span class="sub-text">${new Date(e.submittedAt).toLocaleDateString("en-IN")}</span></td>
                   <td><strong>${escapeHtml(e.fullName)}</strong><span class="sub-text">${escapeHtml(e.ageOrClass)} • ${escapeHtml(e.institution)}</span></td>
                   <td><strong>${escapeHtml(e.essayTitle)}</strong></td>
                   <td>${modeText}</td>
                   <td><span class="status-badge status-${escapeHtml(st)}">${escapeHtml(STATUS_LABELS[st] || st)}</span></td>
                   <td><span class="score-pill">${scoreText}</span></td>
-                  <td><button type="button" class="btn btn-outline btn-sm" data-open-ref="${escapeHtml(e.refId)}">കാണുക</button></td>
+                  <td><button type="button" class="btn btn-outline btn-sm" data-open-ref="${escapeHtml(e.refId)}">View</button></td>
                 </tr>`;
             })
             .join("")}
@@ -305,18 +305,18 @@
     } else {
       let signedUrl = null;
       if (useSupabase() && entry.filePath) {
-        contentArea.innerHTML = `<div class="file-only-box">ഫയൽ ലിങ്ക് തയ്യാറാക്കുന്നു...</div>`;
+        contentArea.innerHTML = `<div class="file-only-box">Preparing file link...</div>`;
         signedUrl = await window.SSB.createSignedFileUrl(entry.filePath);
       }
       contentArea.innerHTML = `
         <div class="file-only-box">
           <div style="font-size:2rem;margin-bottom:0.5rem">📎</div>
-          <strong>${escapeHtml(entry.fileName || "അപ്‌ലോഡ് ചെയ്ത ഫയൽ")}</strong>
+          <strong>${escapeHtml(entry.fileName || "Uploaded file")}</strong>
           <p style="margin-top:0.65rem;color:var(--ink-subtle);font-size:0.88rem">
             ${
               signedUrl
-                ? `<a href="${escapeHtml(signedUrl)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">ഫയൽ തുറക്കുക / ഡൗൺലോഡ് ↗</a>`
-                : `ഡെമോ മോഡിൽ ഫയലിന്റെ പേര് മാത്രമേ ബ്രൗസറിൽ സേവ് ആകൂ. PDF/DOCX തുറക്കാൻ Supabase ബന്ധിപ്പിക്കുക.`
+                ? `<a href="${escapeHtml(signedUrl)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Open / download file ↗</a>`
+                : `Demo mode saves only the file name in the browser. Connect Supabase to open PDF/DOCX files.`
             }
           </p>
         </div>`;
@@ -324,7 +324,7 @@
 
     document.getElementById("evalTotalScore").textContent = hasAnyScore(entry)
       ? `${getScoreTotal(entry)} / 100`
-      : "മാർക്ക് ഇട്ടിട്ടില്ല";
+      : "Not scored";
 
     const breakdownEl = document.getElementById("judgeBreakdownList");
     const evals = entry.evaluations || {};
@@ -333,7 +333,7 @@
     if (!judgeNames.length) {
       breakdownEl.innerHTML = `
         <div style="background:#fff;border:1px dashed var(--border-strong);border-radius:10px;padding:0.9rem;font-size:0.84rem;color:var(--ink-subtle);text-align:center">
-          വിധികർത്താക്കൾ ഇതുവരെ ഈ പ്രബന്ധം വിലയിരുത്തിയിട്ടില്ല.
+          No judge has evaluated this essay yet.
         </div>`;
     } else {
       breakdownEl.innerHTML = judgeNames
@@ -344,7 +344,7 @@
             .map(
               (c, idx) =>
                 `<div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--ink-muted)">
-                  <span>${escapeHtml(c.labelMl)}</span>
+                  <span>${escapeHtml(c.labelEn)}</span>
                   <strong>${ev.scores?.[idx] ?? 0} / ${c.percent}</strong>
                 </div>`
             )
@@ -357,7 +357,7 @@
               </div>
               <div style="display:flex;flex-direction:column;gap:0.2rem;margin-bottom:0.45rem">${rows}</div>
               <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:700;color:var(--primary);padding-top:0.25rem;border-top:1px dashed var(--border)">
-                <span>ആകെ</span>
+                <span>Total</span>
                 <span>${ev.total ?? 0} / 100</span>
               </div>
               ${
@@ -382,7 +382,7 @@
 
   function exportCsv() {
     if (!allEntries.length) {
-      showToast("ഡൗൺലോഡ് ചെയ്യാൻ എൻട്രികൾ ഇല്ല.");
+      showToast("There are no entries to download.");
       return;
     }
     const headers = [
@@ -436,50 +436,50 @@
       {
         refId: "SSF-2027-1042",
         submittedAt: new Date(Date.now() - 86400000 * 2).toISOString(),
-        fullName: "അബ്ദുൽ റഹ്മാൻ കെ.",
-        ageOrClass: "ദഅ്‌വ 3-ാം വർഷം",
+        fullName: "Abdul Rahman K.",
+        ageOrClass: "Da’wa 3rd year",
         phone: "+91 90000 11111",
         email: "sample1@demo.local",
-        institution: "മർകസ് മാലിക് ദീനാർ, പറപ്പള്ളി",
-        district: "കാസർഗോഡ്",
-        topicLabel: "ഉലമ ആക്ടിവിസം",
-        essayLang: "മലയാളം",
-        essayTitle: "സാമൂഹിക നവോത്ഥാനവും പണ്ഡിത നേതൃത്വവും",
+        institution: "Markaz Malik Deenar, Parappalli",
+        district: "Kasaragod",
+        topicLabel: "Ulama Activism",
+        essayLang: "Malayalam",
+        essayTitle: "Social renewal and scholarly leadership",
         mode: "write",
         wordCount: 38,
         essayText:
-          "കേരളത്തിന്റെ ആത്മീയവും സാമൂഹികവുമായ മുന്നേറ്റത്തിൽ പണ്ഡിത നേതൃത്വം വഹിച്ച പങ്ക് നിസ്തുലമാണ്. അറിവും പ്രായോഗിക ഇടപെടലുകളും ഒത്തുചേരുമ്പോഴാണ് ഉലമ ആക്ടിവിസം യഥാർത്ഥ അർത്ഥത്തിൽ ഫലവത്താകുന്നത്.\n\nസമൂഹത്തിന്റെ ധാർമ്മിക മൂല്യങ്ങൾ കാത്തുസൂക്ഷിക്കുന്നതിനൊപ്പം വിദ്യാഭ്യാസ-സേവന രംഗങ്ങളിൽ സജീവമായ നേതൃത്വം നൽകാനും പണ്ഡിതർക്ക് കഴിഞ്ഞിട്ടുണ്ട്.",
+          "Scholarly leadership has played a unique role in Kerala’s spiritual and social progress. Ulama activism bears fruit when knowledge and practical engagement come together.\n\nScholars have guarded the moral values of society while giving active leadership in education and service.",
         fileName: "",
         status: "shortlisted",
         scores: { 0: 27, 1: 22, 2: 23, 3: 18 },
         avgScore: 90,
-        judgeNotes: "ജഡ്ജ് 1: മികച്ച ഭാഷാശൈലിയും വ്യക്തമായ അവതരണവും.",
+        judgeNotes: "Judge 1: Excellent language and clear presentation.",
         evaluations: {
-          "ജഡ്ജ് 1": {
-            judgeName: "ജഡ്ജ് 1",
+          "Judge 1": {
+            judgeName: "Judge 1",
             scores: { 0: 27, 1: 22, 2: 23, 3: 18 },
             total: 90,
             status: "shortlisted",
-            notes: "മികച്ച ഭാഷാശൈലിയും വ്യക്തമായ അവതരണവും."
+            notes: "Excellent language and clear presentation."
           }
         }
       },
       {
         refId: "SSF-2027-1089",
         submittedAt: new Date(Date.now() - 3600000 * 14).toISOString(),
-        fullName: "മുഹമ്മദ് ഫഹദ് പി.",
-        ageOrClass: "ശരീഅത്ത് 2-ാം വർഷം",
+        fullName: "Muhammad Fahad P.",
+        ageOrClass: "Shariah 2nd year",
         phone: "+91 90000 22222",
         email: "sample2@demo.local",
-        institution: "ദാറുൽ ഉലൂം, കണ്ണൂർ",
-        district: "കണ്ണൂർ",
-        topicLabel: "ഉലമ ആക്ടിവിസം",
-        essayLang: "മലയാളം",
-        essayTitle: "സമകാലിക വെല്ലുവിളികളും ഉലമാക്കളുടെ ദൗത്യവും",
+        institution: "Darul Uloom, Kannur",
+        district: "Kannur",
+        topicLabel: "Ulama Activism",
+        essayLang: "Malayalam",
+        essayTitle: "Contemporary challenges and the mission of the Ulama",
         mode: "write",
         wordCount: 28,
         essayText:
-          "മാറുന്ന ലോകത്തിന്റെ വെല്ലുവിളികളെ ആദർശനിഷ്ഠയോടെ നേരിടാൻ പണ്ഡിതർക്കുള്ള ഉത്തരവാദിത്തം വലുതാണ്. യുവതലമുറയ്ക്ക് ശരിയായ ദിശാബോധം നൽകുന്നതിലും സാമൂഹിക സൗഹാർദ്ദം വളർത്തുന്നതിലും ഉലമ ആക്ടിവിസം നിർണ്ണായക പങ്കുവഹിക്കുന്നു.",
+          "Scholars carry a great responsibility to face the challenges of a changing world with firm principles. Ulama activism plays a key role in guiding the young generation and building social harmony.",
         fileName: "",
         status: "pending",
         scores: {},
@@ -489,26 +489,26 @@
     saveLocalEntries();
     renderStats();
     renderTable();
-    showToast("സാമ്പിൾ എൻട്രികൾ ചേർത്തു.");
+    showToast("Sample entries added.");
   }
 
   function showDashboard() {
     document.getElementById("loginScreen").classList.add("hidden");
     document.getElementById("dashboardApp").classList.remove("hidden");
-    document.getElementById("adminSubtitle").textContent = `${CFG.organizer.ml} • ${CFG.topic.ml}`;
+    document.getElementById("adminSubtitle").textContent = `${CFG.organizer.en} • ${CFG.topic.en}`;
     loadEntries();
   }
 
   async function deleteCurrentEntry() {
     const entry = allEntries.find((e) => e.refId === activeRefId);
     if (!entry) return;
-    if (!confirm("ഈ പ്രബന്ധം സ്ഥിരമായി മായ്ക്കണോ?")) return;
+    if (!confirm("Permanently delete this essay?")) return;
 
     if (useSupabase()) {
       const sb = window.SSB.getClient();
       const { error } = await sb.from("essays").delete().eq("id", entry.dbId);
       if (error) {
-        showToast("മായ്ക്കുന്നതിൽ പിശക് സംഭവിച്ചു.");
+        showToast("Could not delete.");
         return;
       }
       if (entry.filePath) {
@@ -521,7 +521,7 @@
     closeReader();
     renderStats();
     renderTable();
-    showToast("എൻട്രി മായ്ച്ചു.");
+    showToast("Entry deleted.");
   }
 
   function bindEvents() {
@@ -539,13 +539,13 @@
           const sb = window.SSB.getClient();
           const { error } = await sb.auth.signInWithPassword({ email, password });
           if (error) {
-            errEl.textContent = "ഇമെയിൽ അല്ലെങ്കിൽ പാസ്‌വേഡ് തെറ്റാണ്.";
+            errEl.textContent = "Incorrect email or password.";
             return;
           }
           const role = await window.SSB.getMyRole();
           if (role !== "admin") {
             await sb.auth.signOut();
-            errEl.textContent = "ഈ അക്കൗണ്ടിന് Admin അനുമതി ഇല്ല.";
+            errEl.textContent = "This account does not have admin permission.";
             return;
           }
           showDashboard();
@@ -558,7 +558,7 @@
           sessionStorage.setItem(STORAGE_AUTH_KEY, "1");
           showDashboard();
         } else {
-          errEl.textContent = "തെറ്റായ പിൻ! വീണ്ടും ശ്രമിക്കുക.";
+          errEl.textContent = "Wrong PIN. Try again.";
         }
       }
     });
@@ -592,18 +592,18 @@
 
     document.getElementById("refreshBtn").addEventListener("click", async () => {
       await loadEntries();
-      showToast("പട്ടിക പുതുക്കി.");
+      showToast("List refreshed.");
     });
     document.getElementById("loadDemoBtn").addEventListener("click", loadSampleEntries);
     document.getElementById("exportCsvBtn").addEventListener("click", exportCsv);
     document.getElementById("clearAllBtn").addEventListener("click", () => {
       if (!allEntries.length || useSupabase()) return;
-      if (confirm("എല്ലാ എൻട്രികളും ബ്രൗസറിൽ നിന്ന് മായ്ക്കണോ?")) {
+      if (confirm("Delete all entries from this browser?")) {
         allEntries = [];
         saveLocalEntries();
         renderStats();
         renderTable();
-        showToast("എല്ലാ എൻട്രികളും മായ്ച്ചു.");
+        showToast("All entries deleted.");
       }
     });
 
@@ -654,54 +654,54 @@
 
   function resetJudgeForm() {
     document.getElementById("editJudgeId").value = "";
-    document.getElementById("judgeFormTitle").textContent = "പുതിയ ജഡ്ജിനെ ചേർക്കുക";
+    document.getElementById("judgeFormTitle").textContent = "Add new judge";
     document.getElementById("jfUsername").value = "";
     document.getElementById("jfDisplayName").value = "";
     document.getElementById("jfPassword").value = "";
     document.getElementById("jfPassword").required = true;
-    document.getElementById("jfPasswordLabel").textContent = "പാസ്‌വേഡ് (Password) *";
-    document.getElementById("jfPassword").placeholder = "കുറഞ്ഞത് 4 അക്ഷരങ്ങൾ";
+    document.getElementById("jfPasswordLabel").textContent = "Password *";
+    document.getElementById("jfPassword").placeholder = "At least 4 characters";
     document.getElementById("jfActive").checked = true;
     document.getElementById("jfActiveWrap").style.display = "none";
     document.getElementById("judgeFormCancelBtn").classList.add("hidden");
     document.getElementById("judgeFormError").textContent = "";
-    document.getElementById("judgeFormSubmitBtn").textContent = "ജഡ്ജിനെ ചേർക്കുക";
+    document.getElementById("judgeFormSubmitBtn").textContent = "Add judge";
   }
 
   function startEditJudge(id) {
     const j = judgesCache.find((x) => x.id === id);
     if (!j) return;
     document.getElementById("editJudgeId").value = j.id;
-    document.getElementById("judgeFormTitle").textContent = `തിരുത്തുക: @${j.username}`;
+    document.getElementById("judgeFormTitle").textContent = `Edit: @${j.username}`;
     document.getElementById("jfUsername").value = j.username;
     document.getElementById("jfDisplayName").value = j.display_name;
     document.getElementById("jfPassword").value = "";
     document.getElementById("jfPassword").required = false;
-    document.getElementById("jfPasswordLabel").textContent = "പുതിയ പാസ്‌വേഡ് (മാറ്റേണ്ടെങ്കിൽ ഒഴിച്ചിടുക)";
-    document.getElementById("jfPassword").placeholder = "മാറ്റണമെങ്കിൽ പുതിയത് നൽകുക";
+    document.getElementById("jfPasswordLabel").textContent = "New password (leave blank to keep)";
+    document.getElementById("jfPassword").placeholder = "Enter a new one to change it";
     document.getElementById("jfActive").checked = j.is_active !== false;
     document.getElementById("jfActiveWrap").style.display = "flex";
     document.getElementById("judgeFormCancelBtn").classList.remove("hidden");
     document.getElementById("judgeFormError").textContent = "";
-    document.getElementById("judgeFormSubmitBtn").textContent = "മാറ്റങ്ങൾ സേവ് ചെയ്യുക";
+    document.getElementById("judgeFormSubmitBtn").textContent = "Save changes";
     document.getElementById("jfPassword").focus();
   }
 
   async function loadJudges() {
     const wrap = document.getElementById("judgesListWrap");
     if (!useSupabase()) {
-      wrap.innerHTML = `<div class="empty-state" style="padding:1.2rem">ജഡ്ജി അക്കൗണ്ടുകൾ മാനേജ് ചെയ്യാൻ Supabase കണക്ഷൻ സജീവമായിരിക്കണം.</div>`;
+      wrap.innerHTML = `<div class="empty-state" style="padding:1.2rem">An active Supabase connection is needed to manage judge accounts.</div>`;
       return;
     }
-    wrap.innerHTML = `<div style="padding:1rem;text-align:center;color:var(--ink-subtle)">ലോഡ് ചെയ്യുന്നു...</div>`;
+    wrap.innerHTML = `<div style="padding:1rem;text-align:center;color:var(--ink-subtle)">Loading...</div>`;
     const { data, error } = await window.SSB.getClient().rpc("admin_list_judges");
     if (error) {
-      wrap.innerHTML = `<div class="login-error">ജഡ്ജിമാരുടെ പട്ടിക ലോഡ് ചെയ്യാനായില്ല: ${escapeHtml(error.message)}</div>`;
+      wrap.innerHTML = `<div class="login-error">Could not load the judge list: ${escapeHtml(error.message)}</div>`;
       return;
     }
     judgesCache = data || [];
     if (!judgesCache.length) {
-      wrap.innerHTML = `<div class="empty-state" style="padding:1rem">ഇതുവരെ ജഡ്ജിമാരെ ചേർത്തിട്ടില്ല.</div>`;
+      wrap.innerHTML = `<div class="empty-state" style="padding:1rem">No judges added yet.</div>`;
       return;
     }
     wrap.innerHTML = `
@@ -709,11 +709,11 @@
         <table class="judges-mini-table">
           <thead>
             <tr>
-              <th>യൂസർനെയിം</th>
-              <th>പേര്</th>
-              <th>വിലയിരുത്തിയവ</th>
-              <th>നില</th>
-              <th>തിരുത്തുക</th>
+              <th>Username</th>
+              <th>Name</th>
+              <th>Evaluated</th>
+              <th>Status</th>
+              <th>Edit</th>
             </tr>
           </thead>
           <tbody>
@@ -724,10 +724,10 @@
                 <td><span class="ref-tag">@${escapeHtml(j.username)}</span></td>
                 <td><strong>${escapeHtml(j.display_name)}</strong></td>
                 <td>${j.eval_count ?? 0}</td>
-                <td><span class="status-badge ${j.is_active ? "status-shortlisted" : "status-rejected"}">${j.is_active ? "സജീവം" : "നിർത്തിവെച്ചു"}</span></td>
+                <td><span class="status-badge ${j.is_active ? "status-shortlisted" : "status-rejected"}">${j.is_active ? "Active" : "Disabled"}</span></td>
                 <td style="white-space:nowrap">
-                  <button type="button" class="btn btn-outline btn-sm" data-edit-judge="${escapeHtml(j.id)}">മാറ്റുക</button>
-                  <button type="button" class="btn btn-danger-ghost btn-sm" data-del-judge="${escapeHtml(j.id)}">മായ്ക്കുക</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-edit-judge="${escapeHtml(j.id)}">Edit</button>
+                  <button type="button" class="btn btn-danger-ghost btn-sm" data-del-judge="${escapeHtml(j.id)}">Delete</button>
                 </td>
               </tr>`
               )
@@ -763,7 +763,7 @@
           p_is_active: isActive
         });
         if (error) throw error;
-        showToast(password ? "യൂസർനെയിമും പാസ്‌വേഡും മാറ്റി! പഴയ സെഷൻ ലോഗ് ഔട്ട് ആയി." : "ജഡ്ജി വിവരങ്ങൾ പുതുക്കി!");
+        showToast(password ? "Username and password changed. The old session has been logged out." : "Judge details updated.");
       } else {
         const { error } = await sb.rpc("admin_create_judge", {
           p_username: username,
@@ -771,15 +771,15 @@
           p_password: password
         });
         if (error) throw error;
-        showToast(`പുതിയ ജഡ്ജി (@${username}) ചേർത്തു!`);
+        showToast(`New judge (@${username}) added.`);
       }
       resetJudgeForm();
       await loadJudges();
       await loadEntries();
     } catch (err) {
       errEl.textContent = String(err.message || "").includes("duplicate")
-        ? "ഈ യൂസർനെയിം മുമ്പേ ഉപയോഗിച്ചതാണ്. മറ്റൊന്ന് നൽകുക."
-        : err.message || "സേവ് ചെയ്യാനായില്ല.";
+        ? "This username is already taken. Enter another."
+        : err.message || "Could not save.";
     } finally {
       btn.disabled = false;
     }
@@ -788,14 +788,14 @@
   async function handleDeleteJudge(id) {
     const j = judgesCache.find((x) => x.id === id);
     if (!j) return;
-    if (!confirm(`@${j.username} എന്ന ജഡ്ജി അക്കൗണ്ട് മായ്ക്കണോ? (മുൻപ് നൽകിയ മാർക്കുകൾ സുരക്ഷിതമായിരിക്കും.)`)) return;
+    if (!confirm(`Delete the judge account @${j.username}? (Scores already given will be kept.)`)) return;
 
     const { error } = await window.SSB.getClient().rpc("admin_delete_judge", { p_judge_id: id });
     if (error) {
-      showToast("മായ്ക്കുന്നതിൽ പിശക് സംഭവിച്ചു.");
+      showToast("Could not delete.");
       return;
     }
-    showToast(`@${j.username} മായ്ച്ചു.`);
+    showToast(`@${j.username} deleted.`);
     if (document.getElementById("editJudgeId").value === id) resetJudgeForm();
     await loadJudges();
   }
@@ -837,7 +837,7 @@
   document.getElementById("setTopicEn").value = data.topic_en || "";
   document.getElementById("setWordLimit").value = data.word_limit_max || 1500;
 
-  // ISO തീയതി datetime-local ഇൻപുട്ടിന് ചേരുന്ന രൂപത്തിലാക്കാൻ
+  // convert the ISO date to the datetime-local input format
   if (data.deadline_iso) {
     const dt = new Date(data.deadline_iso);
     const localIso = new Date(dt.getTime() - dt.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
@@ -881,9 +881,9 @@ document.getElementById("settingsForm")?.addEventListener("submit", async (e) =>
 
   if (error) {
     console.error(error);
-    alert("സേവ് ചെയ്യാനായില്ല!");
+    alert("Could not save!");
   } else {
-    alert("✓ മാറ്റങ്ങൾ വിജയകരമായി സേവ് ചെയ്തു!");
+    alert("✓ Changes saved successfully.");
   }
 });
 
