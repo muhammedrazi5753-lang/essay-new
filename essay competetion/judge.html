@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ml">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Judging Panel | SSF Da'wa Sector</title>
+  <title>Judging Panel | SSF Da'wa Sector — Essay Writing Competition</title>
   <link rel="icon" type="image/png" href="assets/union-logo.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,23 +21,23 @@
       <div class="login-logo-wrap">
         <img src="assets/union-logo.png" alt="Annaba Students' Union, Parappalli Markaz">
       </div>
-      <h1>ജഡ്ജിംഗ് പാനൽ</h1>
-      <p class="login-sub">നിഷ്പക്ഷ മൂല്യനിർണ്ണയ വേദി • ഉലമ ആക്ടിവിസം</p>
+      <h1>Judging Panel</h1>
+      <p class="login-sub">Blind evaluation • Ulama Activism</p>
 
       <div class="blind-promise">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
         </svg>
-        <span>നിഷ്പക്ഷ മൂല്യനിർണ്ണയത്തിനായി മത്സരാർത്ഥികളുടെ പേരും സ്ഥാപനവും ഇവിടെ മറച്ചുവെച്ചിരിക്കും.</span>
+        <span>Participants’ names and institutions are hidden here to keep the judging fair.</span>
       </div>
 
       <form id="judgeLoginForm" autocomplete="off">
-        <label for="judgeUsernameInput" class="login-label">യൂസർനെയിം (Username)</label>
-        <input type="text" id="judgeUsernameInput" class="text-input" placeholder="ഉദാ: judge1" required autofocus autocapitalize="none" spellcheck="false">
+        <label for="judgeUsernameInput" class="login-label">Username</label>
+        <input type="text" id="judgeUsernameInput" class="text-input" placeholder="e.g. judge1" required autofocus autocapitalize="none" spellcheck="false">
 
-        <label for="judgePinInput" class="login-label" id="judgeSecretLabel" style="margin-top:0.85rem">പാസ്‌വേഡ് (Password)</label>
+        <label for="judgePinInput" class="login-label" id="judgeSecretLabel" style="margin-top:0.85rem">Password</label>
         <div class="pin-row">
-          <input type="password" id="judgePinInput" placeholder="പാസ്‌വേഡ് നൽകുക" required>
+          <input type="password" id="judgePinInput" placeholder="Enter password" required>
           <button type="button" class="icon-btn" id="togglePinBtn" aria-label="Show or hide password">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
@@ -47,11 +47,11 @@
         </div>
 
         <div class="login-error" id="loginError"></div>
-        <button type="submit" class="btn btn-primary btn-block" id="judgeLoginBtn">മൂല്യനിർണ്ണയം ആരംഭിക്കുക</button>
+        <button type="submit" class="btn btn-primary btn-block" id="judgeLoginBtn">Start evaluating</button>
       </form>
 
       <p class="login-hint" id="judgeLoginHint">
-        അഡ്മിൻ നൽകിയ യൂസർനെയിമും പാസ്‌വേഡും ഉപയോഗിച്ച് ലോഗിൻ ചെയ്യുക.
+        Log in with the username and password given by the admin.
       </p>
     </div>
   </section>
@@ -71,14 +71,14 @@
           <img src="assets/union-logo.png" alt="Annaba Students' Union">
         </span>
         <div>
-          <div class="brand-title">ജഡ്ജിംഗ് പാനൽ </div>
+          <div class="brand-title">Judging Panel </div>
           <div class="brand-sub" id="judgeIdentity">SSF Da'wa Sector</div>
         </div>
       </div>
 
       <div class="header-progress">
         <div class="progress-text">
-          <span>വിലയിരുത്തിയത്</span>
+          <span>Evaluated</span>
           <strong id="progressLabel">0 / 0</strong>
         </div>
         <div class="progress-track">
@@ -87,7 +87,7 @@
       </div>
 
       <div class="header-right">
-        <button type="button" class="btn btn-outline btn-sm" id="logoutBtn">ലോഗ് ഔട്ട്</button>
+        <button type="button" class="btn btn-outline btn-sm" id="logoutBtn">Log out</button>
       </div>
     </header>
     <!-- Judge Welcome / Home Screen -->
@@ -100,21 +100,21 @@
             <line x1="17.5" y1="15" x2="9" y2="15"></line>
           </svg>
         </div>
-        <h2 id="homeGreeting">സ്വാഗതം!</h2>
-        <p class="home-sub">മൂല്യനിർണ്ണയത്തിനായി ലഭിച്ച പ്രബന്ധങ്ങളുടെ വിവരങ്ങൾ താഴെ കാണാം.</p>
+        <h2 id="homeGreeting">Welcome!</h2>
+        <p class="home-sub">Here is a summary of the essays assigned for evaluation.</p>
 
         <div class="home-stats">
           <div class="h-stat">
             <strong id="homeTotalCount">0</strong>
-            <span>ആകെ പ്രബന്ധങ്ങൾ</span>
+            <span>Total essays</span>
           </div>
           <div class="h-stat">
             <strong id="homeDoneCount" style="color:var(--success)">0</strong>
-            <span>വിലയിരുത്തിയവ</span>
+            <span>Evaluated</span>
           </div>
           <div class="h-stat">
             <strong id="homePendingCount" style="color:var(--amber)">0</strong>
-            <span>ബാക്കിയുള്ളവ</span>
+            <span>Pending</span>
           </div>
         </div>
 
@@ -128,9 +128,9 @@
       <!-- Queue Sidebar -->
       <aside class="queue-sidebar" id="queueSidebar">
         <div class="queue-filters">
-          <button type="button" class="q-pill active" data-qfilter="all">എല്ലാം</button>
-          <button type="button" class="q-pill" data-qfilter="unjudged">ബാക്കിയുള്ളവ</button>
-          <button type="button" class="q-pill" data-qfilter="judged">കഴിഞ്ഞവ</button>
+          <button type="button" class="q-pill active" data-qfilter="all">All</button>
+          <button type="button" class="q-pill" data-qfilter="unjudged">Pending</button>
+          <button type="button" class="q-pill" data-qfilter="judged">Done</button>
         </div>
         <div class="queue-list" id="queueList"></div>
       </aside>
@@ -138,19 +138,19 @@
       <!-- Essay Reading Area -->
       <main class="reader-pane" id="readerPane">
         <div class="empty-workspace" id="emptyWorkspace">
-          <h2>വിലയിരുത്താൻ പ്രബന്ധങ്ങൾ ഇല്ല</h2>
-          <p>അഡ്മിൻ പേജിൽ പ്രബന്ധങ്ങൾ ലഭ്യമായതിന് ശേഷം ഇവിടെ കാണാൻ സാധിക്കും.</p>
-          <button type="button" class="btn btn-primary btn-sm" id="refreshBtn">പുതുക്കുക</button>
+          <h2>No essays to evaluate</h2>
+          <p>Essays will appear here once they are available on the admin page.</p>
+          <button type="button" class="btn btn-primary btn-sm" id="refreshBtn">Refresh</button>
         </div>
 
         <article class="essay-container hidden" id="essayContainer">
           <div class="essay-header">
             <div class="essay-meta-row">
               <span class="ref-tag" id="essayRefId">SSF-2027-0000</span>
-              <span class="word-tag" id="essayWordTag">0 വാക്കുകൾ</span>
-              <span class="status-pill" id="essayStatusPill">ബാക്കി</span>
+              <span class="word-tag" id="essayWordTag">0 words</span>
+              <span class="status-pill" id="essayStatusPill">Pending</span>
             </div>
-            <h1 id="essayTitle">പ്രബന്ധത്തിന്റെ തലക്കെട്ട്</h1>
+            <h1 id="essayTitle">Essay title</h1>
           </div>
 
           <div class="essay-text" id="essayBody"></div>
@@ -160,36 +160,36 @@
       <!-- Scoring Panel -->
       <aside class="score-pane hidden" id="scorePane">
         <div class="score-card-inner">
-          <h2>മാർക്കിടൽ</h2>
+          <h2>Scoring</h2>
           <p class="score-sub" id="scoringJudgeNote"></p>
 
           <div class="criteria-controls" id="criteriaControls"></div>
 
           <div class="total-bar">
-            <span>ആകെ മാർക്ക്</span>
+            <span>Total score</span>
             <strong id="totalScoreDisplay">0 / 100</strong>
           </div>
 
           <div class="field">
-            <label for="judgeStatus">ശുപാർശ (Recommendation)</label>
+            <label for="judgeStatus">Recommendation</label>
             <select id="judgeStatus">
-              <option value="reviewed">പരിശോധിച്ചു (Reviewed)</option>
-              <option value="shortlisted">ഷോർട്ട്‌ലിസ്റ്റ് (Shortlist)</option>
-              <option value="rejected">അയോഗ്യം (Disqualify / AI Suspected)</option>
+              <option value="reviewed">Reviewed</option>
+              <option value="shortlisted">Shortlist</option>
+              <option value="rejected">Disqualify / AI suspected</option>
             </select>
           </div>
 
           <div class="field">
-            <label for="judgeRemarks">അഭിപ്രായം / കുറിപ്പുകൾ</label>
-            <textarea id="judgeRemarks" rows="3" placeholder="രചനയെക്കുറിച്ചുള്ള അഭിപ്രായം..."></textarea>
+            <label for="judgeRemarks">Comments / notes</label>
+            <textarea id="judgeRemarks" rows="3" placeholder="Your comments on the essay..."></textarea>
           </div>
 
           <div class="score-actions">
-            <button type="button" class="btn btn-accent btn-block" id="saveNextBtn">സേവ് ചെയ്ത് അടുത്തതിലേക്ക് →</button>
+            <button type="button" class="btn btn-accent btn-block" id="saveNextBtn">Save and next →</button>
             <div class="nav-pair">
-              <button type="button" class="btn btn-ghost btn-sm" id="prevBtn">← മുൻപത്തേത്</button>
-              <button type="button" class="btn btn-outline btn-sm" id="saveOnlyBtn">സേവ് മാത്രം</button>
-              <button type="button" class="btn btn-ghost btn-sm" id="nextBtn">അടുത്തത് →</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="prevBtn">← Previous</button>
+              <button type="button" class="btn btn-outline btn-sm" id="saveOnlyBtn">Save only</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="nextBtn">Next →</button>
             </div>
           </div>
         </div>
@@ -201,14 +201,14 @@
   <div class="modal-backdrop" id="completionModal" role="dialog" aria-modal="true" aria-labelledby="completionTitle">
     <div class="modal-box completion-card">
       <div class="completion-icon">✦</div>
-      <h2 id="completionTitle">ഹൃദയം നിറഞ്ഞ നന്ദി!</h2>
+      <h2 id="completionTitle">Thank you so much!</h2>
       <p class="completion-en">Thank you for your valuable contribution!</p>
       <p class="completion-desc">
-        ലഭിച്ച എല്ലാ പ്രബന്ധങ്ങളുടെയും (<strong id="completedCountText">0 / 0</strong>) മൂല്യനിർണ്ണയം നിങ്ങൾ വിജയകരമായി പൂർത്തിയാക്കിയിരിക്കുന്നു. നിങ്ങളുടെ വിലയേറിയ സമയത്തിനും നിഷ്പക്ഷമായ വിലയിരുത്തലിനും SSF Da'wa Sector-ന്റെ ഹൃദയംഗമമായ നന്ദി.
+        You have successfully evaluated all the essays received (<strong id="completedCountText">0 / 0</strong>). SSF Da'wa Sector sincerely thanks you for your valuable time and fair judgement.
       </p>
       <div class="completion-actions">
-        <button type="button" class="btn btn-outline btn-sm" id="reviewAgainBtn">വീണ്ടും പരിശോധിക്കുക</button>
-        <button type="button" class="btn btn-primary btn-sm" id="completionLogoutBtn">ലോഗ് ഔട്ട്</button>
+        <button type="button" class="btn btn-outline btn-sm" id="reviewAgainBtn">Review again</button>
+        <button type="button" class="btn btn-primary btn-sm" id="completionLogoutBtn">Log out</button>
       </div>
     </div>
   </div>
