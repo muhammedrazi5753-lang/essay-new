@@ -1448,3 +1448,114 @@ textarea {
     flex-shrink: 0;
   }
 }
+/* ===== Full Website Responsive / Adaptive Fix ===== */
+
+/* 1. ഏത് സ്ക്രീനിലും സൈറ്റ് വശങ്ങളിലേക്ക് തെന്നിപ്പോകാതിരിക്കാൻ */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+/* 2. എല്ലാ ചിത്രങ്ങളും സ്ക്രീനിനനുസരിച്ച് വലുപ്പമാകാൻ */
+img, svg, video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* 3. കണ്ടെയ്നർ ഏത് സ്ക്രീനിലും വൃത്തിയായി നടുവിൽ നിൽക്കാൻ */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1rem, 4vw, 2rem);
+  padding-right: clamp(1rem, 4vw, 2rem);
+}
+
+/* 4. വലിയ തലക്കെട്ടുകൾ സ്ക്രീനിനനുസരിച്ച് വലുപ്പം മാറാൻ */
+.hero-title {
+  font-size: clamp(1.85rem, 5vw, 3.2rem) !important;
+  line-height: 1.25 !important;
+}
+
+/* 5. ടാബ്‌ലെറ്റ് & ചെറിയ ലാപ്‌ടോപ്പ് (1024px-ൽ താഴെ) */
+@media (max-width: 1024px) {
+  .hero-grid,
+  .rules-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+
+  .hero-visual {
+    order: -1; /* ടാബ്‌ലെറ്റിലും മൊബൈലിലും ചിത്രം മുകളിൽ വരാൻ വേണമെങ്കിൽ */
+  }
+}
+
+/* 6. മൊബൈൽ സ്ക്രീനുകൾ (768px-ൽ താഴെ) */
+@media (max-width: 768px) {
+  .section {
+    padding: 2.5rem 0 !important;
+  }
+
+  /* ഫോം കോളങ്ങൾ മൊബൈലിൽ ഒന്നിനു താഴെ ഒന്നായി വരാൻ */
+  .form-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+
+  /* കൗണ്ട്ഡൗൺ ബോക്സുകൾ തിങ്ങിനിൽക്കാതിരിക്കാൻ */
+  .countdown-grid {
+    gap: 0.35rem !important;
+  }
+
+  .cd-unit {
+    padding: 0.5rem 0.6rem !important;
+    min-width: 60px !important;
+  }
+
+  .cd-num {
+    font-size: 1.35rem !important;
+  }
+
+  /* ബട്ടണുകൾ മൊബൈലിൽ ഫുൾ വീതിയിൽ ക്ലിക്ക് ചെയ്യാൻ എളുപ്പമാക്കാൻ */
+  .hero-cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-cta .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* ഫൂട്ടർ വൃത്തിയായി നടുവിൽ വരാൻ */
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.2rem;
+  }
+
+  .footer-brand-row {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .footer-links {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* റസീത് മോഡൽ മൊബൈലിൽ കട്ട് ആകാതിരിക്കാൻ */
+  .modal-box {
+    width: 94% !important;
+    padding: 1.2rem !important;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+}
+
