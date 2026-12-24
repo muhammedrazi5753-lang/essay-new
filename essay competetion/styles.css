@@ -1376,3 +1376,75 @@ textarea {
   .podium { grid-template-columns: 1fr; max-width: 320px; }
   .step, .step-1 { grid-column: 1; grid-row: auto; padding-block: 1.6rem; }
 }
+/* ===== Exact Mobile Header Fix ===== */
+@media (max-width: 768px) {
+  .site-header .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+    padding: 0.55rem 0.75rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .brand-mark-logo img {
+    width: 34px !important;
+    height: 34px !important;
+    flex-shrink: 0;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .brand-name {
+    font-size: 0.85rem !important;
+    line-height: 1.2 !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-sub {
+    font-size: 0.65rem !important;
+    line-height: 1.2 !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-shrink: 0;
+  }
+
+  .lang-toggle {
+    padding: 2px !important;
+  }
+
+  .lang-btn {
+    padding: 0.25rem 0.5rem !important;
+    font-size: 0.72rem !important;
+  }
+
+  /* മൊബൈലിൽ സ്ഥലം ലഭിക്കാൻ 'സമർപ്പിക്കൂ' ബട്ടൺ മെനുവിനുള്ളിൽ മാത്രമായി ഒതുക്കാം */
+  .header-cta {
+    display: none !important;
+  }
+
+  .menu-toggle {
+    padding: 0.35rem !important;
+    flex-shrink: 0;
+  }
+}
