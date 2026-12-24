@@ -41,7 +41,7 @@
       criteriaBoxTitle: "മൂല്യനിർണ്ണയ മാനദണ്ഡങ്ങൾ",
       scheduleEyebrow: "സമയക്രമം",
       scheduleTitle: "പ്രധാന തീയതികൾ",
-      awardsBanner: "✦ മത്സരഫലത്തിന്റെ തീയതിയും, മികച്ച രചനകൾക്ക് ആകർഷകമായ സമ്മാനങ്ങളും പിന്നീട് അറിയിക്കുന്നതാണ്.",
+      awardsBanner: "✦ മത്സരഫലത്തിന്റെ തീയതി പിന്നീട് അറിയിക്കുന്നതാണ്.",
       formEyebrow: "ഓൺലൈൻ സമർപ്പണം",
       formTitle: "പ്രബന്ധം സമർപ്പിക്കൂ",
       formStep1: "മത്സരാർത്ഥിയുടെ വിവരങ്ങൾ",
@@ -108,7 +108,7 @@
       criteriaBoxTitle: "Evaluation Criteria",
       scheduleEyebrow: "Schedule",
       scheduleTitle: "Key Dates",
-      awardsBanner: "✦ The result announcement date and attractive prizes for the best entries will be announced later.",
+      awardsBanner: "✦ The result announcement date will be announced later.",
       formEyebrow: "Online Submission",
       formTitle: "Submit Your Essay",
       formStep1: "Participant Details",
@@ -242,7 +242,7 @@
       <div class="featured-specs">
         <span class="spec-pill">🌐 ${escapeHtml(isMl ? `ഭാഷ: ${CFG.essayLanguage.labelMl}` : `Language: ${CFG.essayLanguage.labelEn}`)}</span>
         <span class="spec-pill">📝 ${escapeHtml(isMl ? CFG.wordLimit.labelMl : CFG.wordLimit.labelEn)}</span>
-        <span class="spec-pill">⏰ ${escapeHtml(isMl ? "21/01/2027 • 6:00 PM" : "05 Jan 2027 • 6:00 PM IST")}</span>
+        <span class="spec-pill">⏰ ${escapeHtml(isMl ? "21/01/2027 • 6:00 PM" : "21 Jan 2027 • 6:00 PM IST")}</span>
       </div>
     `;
   }
@@ -315,6 +315,7 @@
     renderFeaturedTopic();
     renderRulesAndCriteria();
     renderSchedule();
+    renderPrizes();
     updateWordCounter();
     updateCountdown();
   }
@@ -755,4 +756,26 @@
   bindEvents();
   setInterval(updateCountdown, 1000);
   loadDynamicSettings().then(() => renderAll());
+
+  function renderPrizes() {
+    const list = document.getElementById("prizesGrid");
+    if (!list) return;
+    const isMl = currentLang === "ml";
+    document.getElementById("prizesTitle").textContent = isMl ? "സമ്മാനങ്ങൾ" : "Prizes";
+    document.querySelector(".prizes-total").innerHTML = isMl
+      ? "ആകെ <strong>₹6,000</strong> ക്യാഷ് പ്രൈസ്"
+      : "<strong>₹6,000</strong> in total cash prizes";
+    const prizes = [
+      { place: 1, ml: "ഒന്നാം സ്ഥാനം", en: "First prize", amount: "₹3,000" },
+      { place: 2, ml: "രണ്ടാം സ്ഥാനം", en: "Second prize", amount: "₹2,000" },
+      { place: 3, ml: "മൂന്നാം സ്ഥാനം", en: "Third prize", amount: "₹1,000" }
+    ];
+    list.innerHTML = prizes.map((p) => `
+      <li class="step step-${p.place}">
+        <span class="step-amount">${p.amount}</span>
+        <span class="step-label">${isMl ? p.ml : p.en}</span>
+        <span class="step-block" aria-hidden="true">${p.place}</span>
+      </li>`).join("");
+  }
+
 })();
