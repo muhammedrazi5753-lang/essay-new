@@ -41,7 +41,7 @@
       criteriaBoxTitle: "മൂല്യനിർണ്ണയ മാനദണ്ഡങ്ങൾ",
       scheduleEyebrow: "സമയക്രമം",
       scheduleTitle: "പ്രധാന തീയതികൾ",
-      awardsBanner: "✦ മത്സരഫലം 25/01/2027 ന് അറിയിക്കുന്നതാണ്.",
+      awardsBanner: "✦ be notified.",
       formEyebrow: "ഓൺലൈൻ സമർപ്പണം",
       formTitle: "പ്രബന്ധം സമർപ്പിക്കൂ",
       formStep1: "മത്സരാർത്ഥിയുടെ വിവരങ്ങൾ",
