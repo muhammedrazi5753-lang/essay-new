@@ -7,7 +7,7 @@ const COMPETITION_CONFIG = {
   organizer: {
     ml: "SSF Da'wa Sector",
     en: "SSF Da'wa Sector",
-    collegeMl: "മർകസ് മാലിക് ദീനാർ, പറപ്പള്ളി",
+    collegeMl: "മർകസ് മാലിക് ദീനാർ, പാറപ്പള്ളി",
     collegeEn: "Markaz Malik Deenar, Parappalli"
   },
   eventName: {
