@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ml">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Admin Portal | SSF Da'wa Sector</title>
+  <title>Admin Portal | SSF Da'wa Sector — Essay Writing Competition</title>
   <link rel="icon" type="image/png" href="assets/union-logo.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,17 +21,17 @@
       <div class="login-logo-wrap">
         <img src="assets/union-logo.png" alt="Annaba Students' Union, Parappalli Markaz">
       </div>
-      <h1>അഡ്മിൻ പോർട്ടൽ</h1>
-      <p class="login-sub">SSF Da'wa Sector • മർകസ് മാലിക് ദീനാർ, പറപ്പള്ളി</p>
+      <h1>Admin Portal</h1>
+      <p class="login-sub">SSF Da'wa Sector • Markaz Malik Deenar, Parappalli</p>
 
       <form id="loginForm" autocomplete="off">
         <div id="emailFieldWrap" class="hidden" style="margin-bottom:0.85rem">
-          <label for="adminEmailInput" class="login-label">ഇമെയിൽ (Admin Email)</label>
+          <label for="adminEmailInput" class="login-label">Admin Email</label>
           <input type="email" id="adminEmailInput" class="text-input" placeholder="admin@example.com">
         </div>
-        <label for="pinInput" class="login-label" id="adminSecretLabel">അഡ്മിൻ പിൻ (Admin PIN)</label>
+        <label for="pinInput" class="login-label" id="adminSecretLabel">Admin PIN</label>
         <div class="pin-row">
-          <input type="password" id="pinInput" placeholder="പിൻ നൽകുക" required autofocus>
+          <input type="password" id="pinInput" placeholder="Enter PIN" required autofocus>
           <button type="button" class="icon-btn" id="togglePinBtn" aria-label="Show or hide password">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
@@ -40,12 +40,12 @@
           </button>
         </div>
         <div class="login-error" id="loginError"></div>
-        <button type="submit" class="btn btn-primary btn-block" id="loginSubmitBtn">പ്രവേശിക്കുക</button>
+        <button type="submit" class="btn btn-primary btn-block" id="loginSubmitBtn">Sign in</button>
       </form>
 
       <p class="login-hint" id="loginHint">
-        ഡിഫോൾട്ട് പിൻ: <code>2027</code> (<code>config.js</code>-ൽ മാറ്റാം).<br>
-        <a href="index.html">← രജിസ്ട്രേഷൻ പേജിലേക്ക് മടങ്ങുക</a>
+        Default PIN: <code>2027</code> (<code>config.js</code>, can be changed there).<br>
+        <a href="index.html">← Back to registration page</a>
       </p>
     </div>
   </section>
@@ -59,16 +59,16 @@
             <img src="assets/union-logo.png" alt="Annaba Students' Union">
           </span>
           <div>
-            <div class="brand-title">അഡ്മിൻ പോർട്ടൽ</div>
-            <div class="brand-sub" id="adminSubtitle">SSF Da'wa Sector • ഉലമ ആക്ടിവിസം</div>
+            <div class="brand-title">Admin Portal</div>
+            <div class="brand-sub" id="adminSubtitle">SSF Da'wa Sector • Ulama Activism</div>
           </div>
         </div>
 
         <div class="header-actions">
-          <button type="button" class="btn btn-outline btn-sm" id="manageJudgesBtn">ജഡ്ജിമാരെ നിയന്ത്രിക്കുക</button>
-          <a href="judge.html" class="btn btn-primary btn-sm" target="_blank" rel="noopener">ജഡ്ജിംഗ് പേജ് ↗</a>
-          <a href="index.html" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">സൈറ്റ് കാണുക ↗</a>
-          <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">ലോഗ് ഔട്ട്</button>
+          <button type="button" class="btn btn-outline btn-sm" id="manageJudgesBtn">Manage Judges</button>
+          <a href="judge.html" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Judging Page ↗</a>
+          <a href="index.html" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">View Site ↗</a>
+          <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">Log out</button>
         </div>
       </div>
     </header>
@@ -82,26 +82,26 @@
           <line x1="12" y1="8" x2="12.01" y2="8"></line>
         </svg>
         <span id="sourceBannerText">
-          ഇപ്പോൾ ഈ ബ്രൗസറിൽ (localStorage) സേവ് ആയ എൻട്രികളാണ് കാണിക്കുന്നത്. വിദ്യാർത്ഥികൾ അവരവരുടെ ഫോണിൽ നിന്ന് സമർപ്പിക്കുന്ന പ്രബന്ധങ്ങൾ ഇവിടെ ലഭിക്കാൻ <code>config.js</code>-ൽ Google Apps Script / Backend API URL ബന്ധിപ്പിക്കണം.
+          Only entries saved in this browser (localStorage) are shown. To receive essays submitted from students’ own phones here, connect <code>config.js</code>a Google Apps Script / Backend API URL there.
         </span>
       </div>
 
       <!-- KPI Cards -->
       <section class="stats-grid" id="statsGrid">
         <div class="stat-card">
-          <div class="stat-label">ആകെ പ്രബന്ധങ്ങൾ</div>
+          <div class="stat-label">Total essays</div>
           <div class="stat-value" id="statTotal">0</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">പരിശോധന ബാക്കി</div>
+          <div class="stat-label">Pending review</div>
           <div class="stat-value stat-amber" id="statPending">0</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">ഷോർട്ട്‌ലിസ്റ്റ്</div>
+          <div class="stat-label">Shortlisted</div>
           <div class="stat-value stat-green" id="statShortlisted">0</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">ശരാശരി വാക്കുകൾ</div>
+          <div class="stat-label">Average words</div>
           <div class="stat-value" id="statAvgWords">0</div>
         </div>
       </section>
@@ -114,37 +114,37 @@
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-            <input type="search" id="searchInput" placeholder="പേര്, ID, തലക്കെട്ട്, സ്ഥാപനം തിരയുക...">
+            <input type="search" id="searchInput" placeholder="Search name, ID, title, institution...">
           </div>
 
           <select id="modeFilter" aria-label="Filter by mode">
-            <option value="all">എല്ലാ രീതികളും</option>
-            <option value="write">ടൈപ്പ് ചെയ്തവ</option>
-            <option value="upload">ഫയൽ അപ്‌ലോഡ്</option>
+            <option value="all">All types</option>
+            <option value="write">Typed</option>
+            <option value="upload">File upload</option>
           </select>
 
           <select id="sortSelect" aria-label="Sort entries">
-            <option value="newest">പുതിയത് ആദ്യം</option>
-            <option value="oldest">പഴയത് ആദ്യം</option>
-            <option value="score-desc">കൂടിയ മാർക്ക്</option>
-            <option value="words-desc">കൂടിയ വാക്കുകൾ</option>
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="score-desc">Highest score</option>
+            <option value="words-desc">Most words</option>
           </select>
         </div>
 
         <div class="toolbar-row toolbar-bottom">
           <div class="status-pills" id="statusPills" role="tablist" aria-label="Filter by status">
-            <button type="button" class="pill active" data-status="all">എല്ലാം</button>
-            <button type="button" class="pill" data-status="pending">പുതിയവ</button>
-            <button type="button" class="pill" data-status="reviewed">പരിശോധിച്ചു</button>
-            <button type="button" class="pill" data-status="shortlisted">ഷോർട്ട്‌ലിസ്റ്റ്</button>
-            <button type="button" class="pill" data-status="rejected">അയോഗ്യം</button>
+            <button type="button" class="pill active" data-status="all">All</button>
+            <button type="button" class="pill" data-status="pending">New</button>
+            <button type="button" class="pill" data-status="reviewed">Reviewed</button>
+            <button type="button" class="pill" data-status="shortlisted">Shortlisted</button>
+            <button type="button" class="pill" data-status="rejected">Disqualified</button>
           </div>
 
           <div class="toolbar-actions">
-            <button type="button" class="btn btn-ghost btn-sm" id="refreshBtn">പുതുക്കുക</button>
-            <button type="button" class="btn btn-outline btn-sm" id="loadDemoBtn">സാമ്പിൾ എൻട്രികൾ</button>
-            <button type="button" class="btn btn-primary btn-sm" id="exportCsvBtn">CSV ഡൗൺലോഡ്</button>
-            <button type="button" class="btn btn-danger-ghost btn-sm" id="clearAllBtn">എല്ലാം മായ്ക്കുക</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="refreshBtn">Refresh</button>
+            <button type="button" class="btn btn-outline btn-sm" id="loadDemoBtn">Sample entries</button>
+            <button type="button" class="btn btn-primary btn-sm" id="exportCsvBtn">Download CSV</button>
+            <button type="button" class="btn btn-danger-ghost btn-sm" id="clearAllBtn">Delete all</button>
           </div>
         </div>
       </section>
@@ -154,37 +154,37 @@
         <div class="table-wrap" id="entriesContainer"></div>
       </section>
       <section class="settings-card" id="settingsSection" style="padding:1.5rem;background:#fff;border:1px solid var(--border);border-radius:14px;margin-top:1.5rem">
-  <h2 style="margin-bottom:1rem">മത്സര വിവരങ്ങൾ മാറ്റുക (Settings)</h2>
+  <h2 style="margin-bottom:1rem">Competition Settings</h2>
   <form id="settingsForm" style="display:grid;gap:1rem">
     <div>
-      <label class="login-label" for="setTopicMl">വിഷയം (മലയാളം)</label>
+      <label class="login-label" for="setTopicMl">Topic (Malayalam)</label>
       <input type="text" id="setTopicMl" class="text-input" required>
     </div>
     <div>
-      <label class="login-label" for="setTopicEn">വിഷയം (English)</label>
+      <label class="login-label" for="setTopicEn">Topic (English)</label>
       <input type="text" id="setTopicEn" class="text-input" required>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
       <div>
-        <label class="login-label" for="setDeadline">അവസാന തീയതി (Deadline)</label>
+        <label class="login-label" for="setDeadline">Submission deadline</label>
         <input type="datetime-local" id="setDeadline" class="text-input" required>
       </div>
       <div>
-        <label class="login-label" for="setWordLimit">പരമാവധി വാക്കുകൾ (Word Limit)</label>
+        <label class="login-label" for="setWordLimit">Word limit</label>
         <input type="number" id="setWordLimit" class="text-input" min="100" required>
       </div>
     </div>
     <div>
-      <label class="login-label" for="setRulesMl">നിയമാവലി (മലയാളം — ഓരോ നിയമവും പുതിയ വരിയിൽ)</label>
-      <textarea id="setRulesMl" class="text-input" rows="4" placeholder="നിയമം 1
-നിയമം 2"></textarea>
+      <label class="login-label" for="setRulesMl">Rules (Malayalam, one per line)</label>
+      <textarea id="setRulesMl" class="text-input" rows="4" placeholder="Rule 1
+Rule 2"></textarea>
     </div>
     <div>
-      <label class="login-label" for="setRulesEn">നിയമാവലി (English — ഓരോ നിയമവും പുതിയ വരിയിൽ)</label>
+      <label class="login-label" for="setRulesEn">Rules (English, one per line)</label>
       <textarea id="setRulesEn" class="text-input" rows="4" placeholder="Rule 1
 Rule 2"></textarea>
     </div>
-    <button type="submit" class="btn btn-primary" id="saveSettingsBtn">മാറ്റങ്ങൾ സേവ് ചെയ്യുക</button>
+    <button type="submit" class="btn btn-primary" id="saveSettingsBtn">Save changes</button>
   </form>
 </section>
     </main>
@@ -196,11 +196,11 @@ Rule 2"></textarea>
       <div class="reader-head">
         <div>
           <span class="ref-tag" id="readerRefId">SSF-2027-0000</span>
-          <h2 id="readerTitle">പ്രബന്ധത്തിന്റെ തലക്കെട്ട്</h2>
+          <h2 id="readerTitle">Essay title</h2>
           <div class="reader-meta" id="readerMeta"></div>
         </div>
         <div class="reader-head-actions">
-          <button type="button" class="btn btn-ghost btn-sm" id="printEssayBtn">പ്രിന്റ്</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="printEssayBtn">Print</button>
           <button type="button" class="close-btn" id="closeReaderBtn" aria-label="Close">×</button>
         </div>
       </div>
@@ -211,19 +211,19 @@ Rule 2"></textarea>
         </article>
 
         <aside class="judge-panel">
-          <h3>മൂല്യനിർണ്ണയ ഫലം</h3>
+          <h3>Evaluation result</h3>
           <p style="font-size:0.82rem;color:var(--ink-subtle);margin-bottom:0.9rem">
-            മാർക്കിടുന്നതിനായി പ്രത്യേക <a href="judge.html" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700;text-decoration:underline">ജഡ്ജിംഗ് പേജ്</a> ഉപയോഗിക്കുക.
+            To give marks, use the separate <a href="judge.html" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700;text-decoration:underline">Judging Page</a>.
           </p>
 
           <div class="total-score-box">
-            <span>ശരാശരി മാർക്ക്</span>
+            <span>Average score</span>
             <strong id="evalTotalScore">—</strong>
           </div>
 
           <div id="judgeBreakdownList" style="display:flex;flex-direction:column;gap:0.65rem;margin-bottom:1.1rem"></div>
 
-          <button type="button" class="btn btn-danger-ghost btn-block btn-sm" id="deleteEntryBtn">ഈ എൻട്രി മായ്ക്കുക</button>
+          <button type="button" class="btn btn-danger-ghost btn-block btn-sm" id="deleteEntryBtn">Delete this entry</button>
         </aside>
       </div>
     </div>
@@ -234,8 +234,8 @@ Rule 2"></textarea>
     <div class="modal-box judges-modal-box">
       <div class="reader-head">
         <div>
-          <h2 id="judgesModalTitle" style="margin:0">വിധികർത്താക്കൾ — യൂസർനെയിം & പാസ്‌വേഡ്</h2>
-          <div class="reader-meta">ജഡ്ജിമാർക്ക് ലോഗിൻ ചെയ്യാനുള്ള യൂസർനെയിമും പാസ്‌വേഡും ഇവിടെ ചേർക്കാനും മാറ്റാനും കഴിയും.</div>
+          <h2 id="judgesModalTitle" style="margin:0">Judges: Username & Password</h2>
+          <div class="reader-meta">Add and change judge login usernames and passwords here.</div>
         </div>
         <button type="button" class="close-btn" id="closeJudgesBtn" aria-label="Close">×</button>
       </div>
@@ -244,34 +244,34 @@ Rule 2"></textarea>
         <div id="judgesListWrap"></div>
 
         <form id="judgeForm" class="judge-form-card" autocomplete="off">
-          <h3 id="judgeFormTitle">പുതിയ ജഡ്ജിനെ ചേർക്കുക</h3>
+          <h3 id="judgeFormTitle">Add new judge</h3>
           <input type="hidden" id="editJudgeId">
 
           <div class="judge-form-grid">
             <div class="field">
-              <label for="jfUsername">യൂസർനെയിം (Username) *</label>
-              <input type="text" id="jfUsername" placeholder="ഉദാ: judge2" required autocapitalize="none" spellcheck="false">
+              <label for="jfUsername">Username *</label>
+              <input type="text" id="jfUsername" placeholder="e.g. judge2" required autocapitalize="none" spellcheck="false">
             </div>
             <div class="field">
-              <label for="jfDisplayName">പേര് (Display Name) *</label>
-              <input type="text" id="jfDisplayName" placeholder="ഉദാ: ജഡ്ജ് 2" required>
+              <label for="jfDisplayName">Display Name *</label>
+              <input type="text" id="jfDisplayName" placeholder="e.g. Judge 2" required>
             </div>
             <div class="field">
-              <label for="jfPassword" id="jfPasswordLabel">പാസ്‌വേഡ് (Password) *</label>
-              <input type="password" id="jfPassword" placeholder="കുറഞ്ഞത് 4 അക്ഷരങ്ങൾ">
+              <label for="jfPassword" id="jfPasswordLabel">Password *</label>
+              <input type="password" id="jfPassword" placeholder="At least 4 characters">
             </div>
             <div class="field" id="jfActiveWrap" style="display:flex;align-items:flex-end;padding-bottom:0.4rem">
               <label style="display:inline-flex;align-items:center;gap:0.5rem;margin:0;cursor:pointer">
                 <input type="checkbox" id="jfActive" checked style="width:17px;height:17px;accent-color:var(--primary)">
-                <span>അക്കൗണ്ട് സജീവമാണ് (Active)</span>
+                <span>Account is active</span>
               </label>
             </div>
           </div>
 
           <div class="login-error" id="judgeFormError"></div>
           <div style="display:flex;gap:0.6rem;flex-wrap:wrap">
-            <button type="submit" class="btn btn-primary btn-sm" id="judgeFormSubmitBtn">സേവ് ചെയ്യുക</button>
-            <button type="button" class="btn btn-ghost btn-sm hidden" id="judgeFormCancelBtn">റദ്ദാക്കുക</button>
+            <button type="submit" class="btn btn-primary btn-sm" id="judgeFormSubmitBtn">Save</button>
+            <button type="button" class="btn btn-ghost btn-sm hidden" id="judgeFormCancelBtn">Cancel</button>
           </div>
         </form>
       </div>
