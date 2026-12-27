@@ -888,3 +888,17 @@ document.getElementById("settingsForm")?.addEventListener("submit", async (e) =>
 });
 
 })();
+
+// Show or hide Competition Settings from the header button
+document.getElementById("settingsToggleBtn")?.addEventListener("click", (e) => {
+  const section = document.getElementById("settingsSection");
+  const open = !section.classList.toggle("hidden");
+  e.currentTarget.setAttribute("aria-expanded", String(open));
+  if (open) section.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+document.getElementById("settingsCloseBtn")?.addEventListener("click", () => {
+  const toggle = document.getElementById("settingsToggleBtn");
+  toggle.click();
+  toggle.focus();
+});
