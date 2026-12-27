@@ -966,3 +966,14 @@ tbody tr:hover {
     padding: 1rem 0 !important;
   }
 }
+
+/* Phones: compact header, table rows as cards, one-column settings */
+@media screen and (max-width: 640px) {
+  .admin-header { position: static; }
+  .header-actions .btn { padding: 0.4rem 0.7rem; }
+  table, tbody, tr, td { display: block; width: 100%; min-width: 0; }
+  thead, tr:has(th) { display: none; }
+  tr { padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+  table td { border: 0; padding: 0.25rem 1rem; }
+  #settingsSection [style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
+}
