@@ -66,6 +66,7 @@
 
         <div class="header-actions">
           <button type="button" class="btn btn-outline btn-sm" id="manageJudgesBtn">Manage Judges</button>
+          <button type="button" class="btn btn-outline btn-sm" id="settingsToggleBtn" aria-expanded="false" aria-controls="settingsSection">⚙ Settings</button>
           <a href="judge.html" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Judging Page ↗</a>
           <a href="index.html" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">View Site ↗</a>
           <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">Log out</button>
@@ -153,8 +154,11 @@
       <section class="table-card">
         <div class="table-wrap" id="entriesContainer"></div>
       </section>
-      <section class="settings-card" id="settingsSection" style="padding:1.5rem;background:#fff;border:1px solid var(--border);border-radius:14px;margin-top:1.5rem">
-  <h2 style="margin-bottom:1rem">Competition Settings</h2>
+      <section class="settings-card hidden" id="settingsSection" style="padding:1.5rem;background:#fff;border:1px solid var(--border);border-radius:14px;margin-top:1.5rem">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1rem">
+    <h2>Competition Settings</h2>
+    <button type="button" class="btn btn-ghost btn-sm" id="settingsCloseBtn">✕ Close</button>
+  </div>
   <form id="settingsForm" style="display:grid;gap:1rem">
     <div>
       <label class="login-label" for="setTopicMl">Topic (Malayalam)</label>
